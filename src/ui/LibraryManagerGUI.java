@@ -11,7 +11,6 @@ public class LibraryManagerGUI extends JFrame {
     private LibraryService service;
     private boolean isDarkMode = false;
 
-    // UI Components
     private JPanel mainPanel, headerPanel, cardsPanel, leftPanel, rightPanel, footerPanel;
     private JLabel lblTitle, lblSubtitle, lblTotalVal, lblBorrowedVal, lblAlertVal, lblFooter;
     private JLabel lblDynamic1, lblDynamic2;
@@ -39,7 +38,6 @@ public class LibraryManagerGUI extends JFrame {
         mainPanel = new JPanel(new BorderLayout(15, 15));
         mainPanel.setBorder(new EmptyBorder(15, 20, 10, 20));
 
-        // --- TOP HEADER & SUMMARY CARDS ---
         headerPanel = new JPanel(new BorderLayout(15, 10));
         JPanel titleBox = new JPanel(new GridLayout(2, 1));
         titleBox.setOpaque(false);
@@ -78,7 +76,6 @@ public class LibraryManagerGUI extends JFrame {
         headerPanel.add(rightTop, BorderLayout.EAST);
         mainPanel.add(headerPanel, BorderLayout.NORTH);
 
-        // --- LEFT FORM PANEL ---
         leftPanel = new JPanel(new GridBagLayout());
         leftPanel.setPreferredSize(new Dimension(370, 0));
         leftPanel.setBorder(BorderFactory.createTitledBorder(null, "RESOURCE EDITOR", TitledBorder.LEFT, TitledBorder.TOP, new Font("Segoe UI", Font.BOLD, 13)));
@@ -140,7 +137,6 @@ public class LibraryManagerGUI extends JFrame {
         txtDynamic2 = new JTextField();
         leftPanel.add(txtDynamic2, gbc);
 
-        // Action Buttons
         JPanel btnGrid = new JPanel(new GridLayout(2, 2, 8, 8));
         btnGrid.setOpaque(false);
         btnAdd = new JButton("Add Resource");
@@ -218,7 +214,6 @@ public class LibraryManagerGUI extends JFrame {
 
         add(mainPanel);
 
-        // Listeners
         btnAdd.addActionListener(e -> addResource());
         btnUpdate.addActionListener(e -> updateResource());
         btnDelete.addActionListener(e -> deleteResource());
@@ -400,13 +395,9 @@ public class LibraryManagerGUI extends JFrame {
         leftPanel.setBackground(panelBg);
         rightPanel.setBackground(bg);
         footerPanel.setBackground(bg);
-
-        // Title & Footer text
         lblTitle.setForeground(isDarkMode ? new Color(96, 165, 250) : new Color(30, 64, 175));
         lblSubtitle.setForeground(fg);
         lblFooter.setForeground(fg);
-
-        // বামপাশের ফর্মের বর্ডার এবং সব লেবেল সাদা/কালো করা
         leftPanel.setBorder(BorderFactory.createTitledBorder(
             BorderFactory.createLineBorder(isDarkMode ? new Color(90, 95, 110) : Color.GRAY),
             "RESOURCE EDITOR", TitledBorder.LEFT, TitledBorder.TOP,
@@ -415,8 +406,6 @@ public class LibraryManagerGUI extends JFrame {
         updateComponentColors(leftPanel, fg);
         updateComponentColors(rightPanel, fg);
         updateComponentColors(footerPanel, fg);
-
-        // Table এবং তার নিচের খালি জায়গা ডার্ক করা
         table.setBackground(panelBg);
         table.setForeground(fg);
         table.setGridColor(isDarkMode ? new Color(70, 72, 85) : new Color(220, 224, 230));
